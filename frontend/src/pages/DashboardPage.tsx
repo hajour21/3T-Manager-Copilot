@@ -1,0 +1,24 @@
+import { useEffect, useState } from 'react'
+import { BarChart3, Bot, FileText, Map, Sparkles, Target, TrendingUp } from 'lucide-react'
+import { apiClient } from '@/api/client'
+import { useAuth } from '@/contexts/AuthContext'
+
+type DashboardData = { booking_count: number; financial: { revenue: string; gross_margin: string; margin_rate_percent: string | null; included_bookings: number; unavailable_bookings: number }; by_product: Record<string, number> }
+
+export function DashboardPage() {
+  const { user } = useAuth()
+  const [data, setData] = useState<DashboardData | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [error, setError] = useState<string | null>(null)
+
+  useEffect(() => { void apiClient.get<{ data: DashboardData }>('/analytics/dashboard?currency=TND').then((response) => setData(response.data.data)).catch(() => setError('Les données analytiques sont momentanément indisponibles.')).finally(() => setLoading(false)) }, [])
+
+  const money = data?.financial.revenue ? `${data.financial.revenue} TND` : '—'
+  const margin = data?.financial.gross_margin ? `${data.financial.gross_margin} TND` : '—'
+  const rate = data?.financial.margin_rate_percent ? `${data.financial.margin_rate_percent} %` : '—'
+
+  return <main className="dashboard-page"><aside className="dashboard-nav"><div className="dash-brand"><span><Sparkles size={12} /></span><strong>3T Copilot<small>Travel Intelligence</small></strong></div><nav><a className="active" href="/dashboard"><BarChart3 size={12} /> Vue d'ensemble</a><a href="/chat"><Bot size={12} /> Assistant IA</a><a href="#powerbi"><FileText size={12} /> Rapports Power BI</a><a href="#destinations"><Map size={12} /> Destinations</a><a href="#margins"><Target size={12} /> Marges &amp; Contrats</a></nav><div className="dash-readonly">● &nbsp;Lecture seule · PostgreSQL</div><p className="dash-quote">« Vos données. Vos décisions.<br />Votre prochain horizon. »</p></aside><section className="dashboard-main"><header className="dashboard-header"><strong>Vue d'ensemble analytique</strong><span>Source Laravel · PostgreSQL</span><div><a className="copilot-pill" href="/chat"><Sparkles size={10} /> Interroger Copilot</a><span className="dash-user">{user?.name.slice(0, 2).toUpperCase()}</span><small>{user?.name}<br /><b>{user?.role}</b></small></div></header><div className="dashboard-content"><section className="hero-banner"><div><small>Pilotage Technologie · Voyage · Tourisme</small><h1>Performance des réseaux &amp; indicateurs réels</h1><p>Les indicateurs sont calculés par Laravel à partir de PostgreSQL, en lecture seule.</p></div></section>{error && <p className="admin-error" role="alert">{error}</p>}<div className="kpi-grid"><Kpi icon={<BarChart3 size={12} />} title="Volume d'affaires" value={loading ? '…' : money} detail={data ? `${data.financial.included_bookings} réservations incluses` : 'Aucune donnée chargée'} /><Kpi icon={<TrendingUp size={12} />} title="Marge brute" value={loading ? '…' : margin} detail={data ? `${data.financial.unavailable_bookings} lignes indisponibles` : 'Aucune donnée chargée'} /><Kpi icon={<FileText size={12} />} title="Réservations" value={loading ? '…' : String(data?.booking_count ?? '—')} detail="Périmètre autorisé côté serveur" /><Kpi icon={<Target size={12} />} title="Taux de marge" value={loading ? '…' : rate} detail="Calcul financier backend" /></div><div className="dashboard-columns"><div className="dashboard-left"><section className="dash-card trend-card"><header><div><h2>Répartition des réservations par produit</h2><p>Résultats réels pour le périmètre sélectionné</p></div></header>{data ? <div className="dashboard-data-list">{Object.entries(data.by_product).map(([product, count]) => <div className="dashboard-data-row" key={product}><span>{product}</span><strong>{count}</strong></div>)}</div> : <EmptyState loading={loading} />}</section><section className="dash-card destination-card"><header><h2>Destinations hôtelières</h2><small>Endpoint dédié non disponible dans cette phase</small></header><EmptyState loading={false} /></section></div><aside className="dash-insight dash-card"><div className="insight-footer"><div><Sparkles size={13} /><strong>Éclairage 3T Copilot<small>Sans résultat fictif</small></strong></div><p>Le service IA n’est pas encore déployé. Les questions retourneront un état service_unavailable.</p><a className="insight-action" href="/chat"><Bot size={11} /> Ouvrir l'assistant IA</a></div></aside></div></div></section></main>
+}
+
+function Kpi({ icon, title, value, detail }: { icon: React.ReactNode; title: string; value: string; detail: string }) { return <article className="kpi-card"><header><span>{icon}</span><small>{title}</small></header><strong>{value}</strong><p>{detail}</p></article> }
+function EmptyState({ loading }: { loading: boolean }) { return <p className="dashboard-empty">{loading ? 'Chargement des données…' : 'Aucune donnée disponible pour ce périmètre.'}</p> }

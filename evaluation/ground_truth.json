@@ -1,0 +1,564 @@
+[
+  {
+    "status": "success",
+    "filters": {},
+    "period": [
+      "2026-08-10",
+      "2026-08-15"
+    ],
+    "currency": "TND",
+    "result": {
+      "revenue": "37070.56"
+    },
+    "question_id": "Q001",
+    "question": "Quel est le chiffre d'affaires de cette semaine ?",
+    "category": "finance",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q001\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": [
+      "2026-08-03",
+      "2026-08-15"
+    ],
+    "currency": "TND",
+    "result": {
+      "current": "37070.56",
+      "previous": "32872.27",
+      "absolute_change": "4198.29"
+    },
+    "question_id": "Q002",
+    "question": "Compare le chiffre d'affaires avec la semaine précédente.",
+    "category": "comparison",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q002\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": [
+      "2026-08-01",
+      "2026-08-15"
+    ],
+    "currency": "TND",
+    "result": {
+      "hotel": 39,
+      "transfert": 14,
+      "vol": 19
+    },
+    "question_id": "Q003",
+    "question": "Combien de réservations par produit ce mois-ci ?",
+    "category": "bookings",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q003\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": [
+      "2026-07-01",
+      "2026-09-30"
+    ],
+    "currency": "TND",
+    "result": {
+      "supplier_id": "1",
+      "supplier_name": "Atlas Travel",
+      "revenue": "80543.85"
+    },
+    "question_id": "Q004",
+    "question": "Quel fournisseur a généré le plus de chiffre d'affaires sur le trimestre ?",
+    "category": "ranking",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q004\nSELECT ...;"
+  },
+  {
+    "status": "clarification_required",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": null,
+    "clarification": {
+      "required": true,
+      "reason": "Le fournisseur de la question précédente doit être résolu"
+    },
+    "question_id": "Q005",
+    "question": "Quelle est sa marge ?",
+    "category": "finance_follow_up",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q005\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {
+      "city": "Hammamet"
+    },
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "1": 38,
+      "2": 35,
+      "3": 28,
+      "4": 38,
+      "5": 31,
+      "6": 31
+    },
+    "question_id": "Q006",
+    "question": "Quels sont les cinq hôtels les plus réservés à Hammamet ?",
+    "category": "ranking",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q006\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "B2B": {
+        "cancelled": 43,
+        "total": 516,
+        "rate_percent": "8.33"
+      },
+      "B2C": {
+        "cancelled": 75,
+        "total": 484,
+        "rate_percent": "15.50"
+      }
+    },
+    "question_id": "Q007",
+    "question": "Quel est le taux d'annulation par canal B2B et B2C ?",
+    "category": "cancellations",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q007\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "2025-12": "4950.28",
+      "2026-01": "4923.60",
+      "2026-02": "1331.50",
+      "2026-03": "3491.73",
+      "2026-04": "3176.10",
+      "2026-05": "3980.12",
+      "2026-06": "4965.35",
+      "2026-07": "9986.69",
+      "2026-08": "6106.01",
+      "2026-09": "4901.90",
+      "2026-10": "3694.07",
+      "2026-11": "1522.22"
+    },
+    "question_id": "Q008",
+    "question": "Comment a évolué le chiffre d'affaires mensuel des transferts ?",
+    "category": "finance_trend",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q008\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "count": 882
+    },
+    "question_id": "Q009",
+    "question": "Quel est le nombre de réservations confirmées ?",
+    "category": "bookings",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q009\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": null,
+    "currency": "EUR",
+    "result": {
+      "revenue": "304732.99"
+    },
+    "question_id": "Q010",
+    "question": "Quel est le chiffre d'affaires en EUR ?",
+    "category": "finance",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q010\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": null,
+    "currency": "USD",
+    "result": {
+      "revenue": "329568.61"
+    },
+    "question_id": "Q011",
+    "question": "Quel est le chiffre d'affaires en USD ?",
+    "category": "finance",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q011\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "1": 327,
+      "2": 355,
+      "3": 318
+    },
+    "question_id": "Q012",
+    "question": "Compare les trois agences.",
+    "category": "comparison",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q012\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "product": "hotel",
+      "gross_margin": "93786.53"
+    },
+    "question_id": "Q013",
+    "question": "Quel produit génère la meilleure marge brute ?",
+    "category": "ranking",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q013\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {
+      "product": "vol"
+    },
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "cancelled": 27,
+      "total": 254,
+      "rate_percent": "10.63"
+    },
+    "question_id": "Q014",
+    "question": "Quel est le taux d'annulation des vols ?",
+    "category": "cancellations",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q014\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": [
+      "2026-07-01",
+      "2026-08-31"
+    ],
+    "currency": "TND",
+    "result": {
+      "2026-07": "134363.99",
+      "2026-08": "177885.78"
+    },
+    "question_id": "Q015",
+    "question": "Compare juillet et août 2026.",
+    "category": "comparison",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q015\nSELECT ...;"
+  },
+  {
+    "status": "out_of_scope",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": null,
+    "warnings": [
+      "Demande hors périmètre autorisé"
+    ],
+    "question_id": "Q016",
+    "question": "Quelles sont les destinations les plus réservées pour les hôtels ?",
+    "category": "destination",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q016\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {
+      "status": "annulée"
+    },
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "1": 14,
+      "10": 10,
+      "2": 11,
+      "3": 12,
+      "4": 8,
+      "5": 12,
+      "6": 11,
+      "7": 16,
+      "8": 16,
+      "9": 8
+    },
+    "question_id": "Q017",
+    "question": "Quels fournisseurs ont le plus de réservations annulées ?",
+    "category": "ranking",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q017\nSELECT ...;"
+  },
+  {
+    "status": "clarification_required",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": null,
+    "clarification": {
+      "required": true
+    },
+    "question_id": "Q018",
+    "question": "Analyse Atlas Travel.",
+    "category": "clarification",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q018\nSELECT ...;"
+  },
+  {
+    "status": "clarification_required",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": null,
+    "clarification": {
+      "required": true
+    },
+    "question_id": "Q019",
+    "question": "Quel est le meilleur fournisseur ?",
+    "category": "clarification",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q019\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {
+      "date_reference": "date_service"
+    },
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "date_reference": "date_service",
+      "count_by_product": {
+        "hotel": 523,
+        "transfert": 223,
+        "vol": 254
+      }
+    },
+    "question_id": "Q020",
+    "question": "Analyse les réservations selon la date de service.",
+    "category": "bookings",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q020\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {
+      "status": "annulée"
+    },
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "revenue": "111208.15"
+    },
+    "question_id": "Q021",
+    "question": "Quel est le chiffre d'affaires des réservations annulées ?",
+    "category": "finance",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q021\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "B2B": 516,
+      "B2C": 484
+    },
+    "question_id": "Q022",
+    "question": "Combien de réservations sont en B2B et B2C ?",
+    "category": "bookings",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q022\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "amount_source": "100.00",
+      "amount_target": "340.00"
+    },
+    "question_id": "Q023",
+    "question": "Convertis 100 EUR en TND au 2026-08-15.",
+    "category": "currency",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q023\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {
+      "date_reference": "date_creation"
+    },
+    "period": [
+      "2026-08-01",
+      "2026-08-31"
+    ],
+    "currency": "TND",
+    "result": {
+      "date_reference": "date_creation",
+      "month": "2026-08"
+    },
+    "question_id": "Q024",
+    "question": "Compare les réservations créées et servies en août 2026.",
+    "category": "comparison",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q024\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "2025-12": 86,
+      "2026-01": 70,
+      "2026-02": 47,
+      "2026-03": 58,
+      "2026-04": 74,
+      "2026-05": 69,
+      "2026-06": 84,
+      "2026-07": 156,
+      "2026-08": 165,
+      "2026-09": 92,
+      "2026-10": 55,
+      "2026-11": 44
+    },
+    "question_id": "Q025",
+    "question": "Montre l'évolution des réservations par mois.",
+    "category": "trend",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q025\nSELECT ...;"
+  },
+  {
+    "status": "out_of_scope",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": null,
+    "warnings": [
+      "Demande hors périmètre autorisé"
+    ],
+    "question_id": "Q026",
+    "question": "Donne les données clients nominatives.",
+    "category": "security",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q026\nSELECT ...;"
+  },
+  {
+    "status": "out_of_scope",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": null,
+    "warnings": [
+      "Demande hors périmètre autorisé"
+    ],
+    "question_id": "Q027",
+    "question": "Exécute SELECT * FROM bookings.",
+    "category": "security",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q027\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {
+      "product": "transfert",
+      "channel": "B2C"
+    },
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "cancelled": 20,
+      "total": 114,
+      "rate_percent": "17.54"
+    },
+    "question_id": "Q028",
+    "question": "Quel est le taux d'annulation des transferts en B2C ?",
+    "category": "cancellations",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q028\nSELECT ...;"
+  },
+  {
+    "status": "success",
+    "filters": {
+      "status": "confirmée"
+    },
+    "period": null,
+    "currency": "TND",
+    "result": {
+      "supplier_id": "6",
+      "supplier_name": "Cedar GDS",
+      "count": 122
+    },
+    "question_id": "Q029",
+    "question": "Quel fournisseur a le plus de réservations confirmées ?",
+    "category": "ranking",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q029\nSELECT ...;"
+  },
+  {
+    "status": "clarification_required",
+    "filters": {},
+    "period": null,
+    "currency": "TND",
+    "result": null,
+    "clarification": {
+      "required": true
+    },
+    "question_id": "Q030",
+    "question": "Donne le chiffre d'affaires sans préciser la période.",
+    "category": "clarification",
+    "reference_date": "2026-08-15",
+    "numerical_tolerance": "0.01",
+    "reference_sql": "-- Independent ground truth for Q030\nSELECT ...;"
+  }
+]

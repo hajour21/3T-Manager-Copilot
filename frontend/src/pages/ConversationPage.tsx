@@ -1,0 +1,13 @@
+import { useCallback, useEffect, useState } from 'react'
+import { Bot, Send, Sparkles } from 'lucide-react'
+import { useParams } from 'react-router-dom'
+import { apiClient } from '@/api/client'
+
+type Message = { id: string; role: 'user' | 'assistant'; content: string; status: string }
+export function ConversationPage() {
+  const params = useParams(); const id = params.id ?? params.conversationId; const [messages, setMessages] = useState<Message[]>([]); const [question, setQuestion] = useState(''); const [error, setError] = useState<string | null>(null)
+  const load = useCallback(async () => { const response = await apiClient.get<{ data: { items: Message[] } }>(`/conversations/${id}/messages`); setMessages(response.data.data.items) }, [id])
+  useEffect(() => { void load().catch(() => setError('Conversation introuvable ou inaccessible.')) }, [load])
+  async function submit(event: React.FormEvent) { event.preventDefault(); if (!question.trim() || !id) return; const value = question.trim(); setQuestion(''); setError(null); try { await apiClient.post('/chat', { conversation_id: id, question: value, preferred_currency: 'TND', visualization: 'auto', include_trace: true }); await load() } catch { setError('Le service IA est indisponible. Aucun résultat fictif n’a été ajouté.') } }
+  return <main className="conversation-page detail-page"><aside className="conversation-nav"><div className="mini-brand"><span><Sparkles size={12} /></span><strong>3T Manager Copilot<small>Technology · Travel · Tourism</small></strong></div><a className="new-chat-button" href="/chat">Nouvelle conversation</a><div className="readonly-badge">● &nbsp;Lecture seule · PostgreSQL</div></aside><section className="chat-workspace detail-workspace"><header className="chat-header"><strong>Conversation</strong><small>Source Laravel · PostgreSQL</small></header><div className="message-stream">{messages.map((message) => <article className={message.role === 'user' ? 'user-message' : 'assistant-message'} key={message.id}>{message.role === 'assistant' && <div className="assistant-avatar"><Bot size={11} /></div>}<div className={message.role === 'assistant' ? 'assistant-card' : undefined}><p>{message.content || (message.status === 'service_unavailable' ? 'Le service IA est actuellement indisponible.' : '')}</p><small>{message.status}</small></div></article>)}{error && <p className="login-error" role="alert">{error}</p>}</div><form className="detail-composer" onSubmit={submit}><input aria-label="Question de suivi" value={question} onChange={(event) => setQuestion(event.target.value)} placeholder="Posez une question de suivi..." /><button type="submit">Envoyer <Send size={11} /></button></form></section></main>
+}

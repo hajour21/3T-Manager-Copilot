@@ -1,0 +1,32 @@
+openapi: 3.0.3
+info:
+  title: 3T Manager Copilot API
+  version: 0.1.0
+  description: Contrat initial vérifié pour les endpoints activés de l'API Laravel.
+servers:
+  - url: http://localhost:8000
+paths:
+  /api/v1/health:
+    get:
+      summary: État de l'application
+      responses:
+        '200':
+          description: Application disponible
+  /api/v1/bi/status:
+    get:
+      summary: État de l'intégration Power BI
+      responses:
+        '200':
+          description: État réel ou not_configured
+  /api/v1/exchange-rates/convert:
+    get:
+      summary: Convertir un montant avec les taux de la même date
+      parameters:
+        - {name: date, in: query, required: true, schema: {type: string, format: date}}
+        - {name: amount, in: query, required: true, schema: {type: string, pattern: '^[0-9]+(\\.[0-9]+)?$'}}
+        - {name: source_currency, in: query, required: true, schema: {type: string, enum: [EUR, USD, TND]}}
+        - {name: target_currency, in: query, required: true, schema: {type: string, enum: [EUR, USD, TND]}}
+      responses:
+        '200': {description: Conversion disponible ou explicitement indisponible}
+        '422': {description: Paramètres invalides}
+        '503': {description: Base métier indisponible}

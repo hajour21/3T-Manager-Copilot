@@ -1,0 +1,12 @@
+@baseUrl = http://localhost:8000
+
+GET {{baseUrl}}/api/v1/health
+Accept: application/json
+
+###
+GET {{baseUrl}}/api/v1/bi/status
+Accept: application/json
+
+###
+GET {{baseUrl}}/api/v1/exchange-rates/convert?date=2026-01-01&amount=10.00&source_currency=EUR&target_currency=TND
+Accept: application/json
