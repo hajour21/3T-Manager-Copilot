@@ -1,0 +1,2907 @@
+[
+  {
+    "request_id": "benchmark-001",
+    "status": "success",
+    "answer": "Votre chiffre d'affaires est de 0.00 TND.",
+    "data": {
+      "get_revenue": {
+        "value": {
+          "revenue": "0.00",
+          "net_cost": "0.00",
+          "gross_margin": "0.00",
+          "margin_rate_percent": null,
+          "markup_rate_percent": null,
+          "included_bookings": 0,
+          "unavailable_bookings": 0
+        },
+        "metadata": {
+          "indicator": "Synthèse financière",
+          "currency": "TND",
+          "unit": "TND",
+          "status_convention": [
+            "confirmée"
+          ],
+          "source": "PostgreSQL bookings + exchange_rates",
+          "warnings": []
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-001"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "revenue_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "date_from": "2026-12-07",
+          "date_to": "2026-12-10"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "get_revenue"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "get_revenue"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q001",
+    "http_status": "http_ok",
+    "latency_ms": 176.38
+  },
+  {
+    "request_id": "benchmark-002",
+    "status": "clarification_required",
+    "answer": null,
+    "data": {},
+    "clarification": {
+      "question": "Pouvez-vous préciser votre demande ?",
+      "missing": [
+        "deux periodes explicites"
+      ]
+    },
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-002"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "period_comparison",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "clarification_required",
+        "missing": [
+          "deux periodes explicites"
+        ]
+      }
+    ],
+    "question_id": "Q002",
+    "http_status": "http_ok",
+    "latency_ms": 22.19
+  },
+  {
+    "request_id": "benchmark-003",
+    "status": "success",
+    "answer": "Voici la répartition demandée (0 regroupements).",
+    "data": {
+      "aggregate_bookings": {
+        "rows": [],
+        "grouping": "product"
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-003"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "product_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "date_from": "2026-12-01",
+          "date_to": "2026-12-10"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "aggregate_bookings"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "aggregate_bookings"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q003",
+    "http_status": "http_ok",
+    "latency_ms": 110.18
+  },
+  {
+    "request_id": "benchmark-004",
+    "status": "success",
+    "answer": "Résultat métier obtenu. Consultez les données structurées retournées.",
+    "data": {
+      "rank_suppliers": {
+        "value": [],
+        "metadata": {
+          "indicator": "Classement fournisseurs",
+          "criterion": "count",
+          "unit": "réservations",
+          "source": "PostgreSQL / repositories",
+          "warnings": []
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-004"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "supplier_ranking",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "hotel_city": "genere",
+          "produit": "hotel"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "rank_suppliers"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "rank_suppliers"
+        ]
+      },
+      {
+        "state": "response_generated"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q004",
+    "http_status": "http_ok",
+    "latency_ms": 60184.79
+  },
+  {
+    "request_id": "benchmark-005",
+    "status": "clarification_required",
+    "answer": null,
+    "data": {},
+    "clarification": {
+      "question": "Pouvez-vous préciser votre demande ?",
+      "missing": [
+        "fournisseur ou contexte précédent"
+      ]
+    },
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-005"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "clarification",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "clarification_required",
+        "missing": [
+          "fournisseur ou contexte précédent"
+        ]
+      }
+    ],
+    "question_id": "Q005",
+    "http_status": "http_ok",
+    "latency_ms": 84.6
+  },
+  {
+    "request_id": "benchmark-006",
+    "status": "success",
+    "answer": "Voici le classement demandé (5 résultats).",
+    "data": {
+      "rank_hotels": {
+        "rows": [
+          {
+            "id": 1,
+            "nom": "Azur Palace",
+            "ville": "Hammamet",
+            "booking_count": 38
+          },
+          {
+            "id": 4,
+            "nom": "Mediterranean Garden",
+            "ville": "Hammamet",
+            "booking_count": 38
+          },
+          {
+            "id": 2,
+            "nom": "Jasmine Resort",
+            "ville": "Hammamet",
+            "booking_count": 35
+          },
+          {
+            "id": 5,
+            "nom": "Blue Lagoon",
+            "ville": "Hammamet",
+            "booking_count": 31
+          },
+          {
+            "id": 6,
+            "nom": "Palm Residence",
+            "ville": "Hammamet",
+            "booking_count": 31
+          }
+        ],
+        "limit": 5
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-006"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "hotel_ranking",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "hotel_city": "hammamet",
+          "produit": "hotel"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "rank_hotels"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "rank_hotels"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q006",
+    "http_status": "http_ok",
+    "latency_ms": 890.13
+  },
+  {
+    "request_id": "benchmark-007",
+    "status": "success",
+    "answer": "Voici le détail des annulations (2 résultats).",
+    "data": {
+      "cancellation_breakdown": {
+        "dimension": "channel",
+        "rows": [
+          {
+            "key": "B2C",
+            "total": 484,
+            "cancelled": 75,
+            "rate_percent": "15.50"
+          },
+          {
+            "key": "B2B",
+            "total": 516,
+            "cancelled": 43,
+            "rate_percent": "8.33"
+          }
+        ]
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-007"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "cancellation_breakdown",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "cancellation_breakdown"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "cancellation_breakdown"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q007",
+    "http_status": "http_ok",
+    "latency_ms": 673.83
+  },
+  {
+    "request_id": "benchmark-008",
+    "status": "success",
+    "answer": "Votre chiffre d'affaires est de 0.00 TND.",
+    "data": {
+      "get_revenue": {
+        "value": {
+          "revenue": "0.00",
+          "net_cost": "0.00",
+          "gross_margin": "0.00",
+          "margin_rate_percent": null,
+          "markup_rate_percent": null,
+          "included_bookings": 0,
+          "unavailable_bookings": 0
+        },
+        "metadata": {
+          "indicator": "Synthèse financière",
+          "currency": "TND",
+          "unit": "TND",
+          "status_convention": [
+            "confirmée"
+          ],
+          "source": "PostgreSQL bookings + exchange_rates",
+          "warnings": []
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-008"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "revenue_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "hotel_city": "evolue",
+          "produit": "hotel"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "get_revenue"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "get_revenue"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q008",
+    "http_status": "http_ok",
+    "latency_ms": 444.13
+  },
+  {
+    "request_id": "benchmark-009",
+    "status": "success",
+    "answer": "Le nombre de réservations est de 1000.",
+    "data": {
+      "count_bookings": {
+        "count": 1000
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-009"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "booking_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q009",
+    "http_status": "http_ok",
+    "latency_ms": 447.36
+  },
+  {
+    "request_id": "benchmark-010",
+    "status": "success",
+    "answer": "Votre chiffre d'affaires est de 271481.58 EUR.",
+    "data": {
+      "get_revenue": {
+        "value": {
+          "revenue": "271481.58",
+          "net_cost": "237092.25",
+          "gross_margin": "34389.33",
+          "margin_rate_percent": "12.66",
+          "markup_rate_percent": "14.50",
+          "included_bookings": 882,
+          "unavailable_bookings": 0
+        },
+        "metadata": {
+          "indicator": "Synthèse financière",
+          "currency": "EUR",
+          "unit": "EUR",
+          "status_convention": [
+            "confirmée"
+          ],
+          "source": "PostgreSQL bookings + exchange_rates",
+          "warnings": []
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-010"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "revenue_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "get_revenue"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "get_revenue"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q010",
+    "http_status": "http_ok",
+    "latency_ms": 6776.19
+  },
+  {
+    "request_id": "benchmark-011",
+    "status": "success",
+    "answer": "Votre chiffre d'affaires est de 293687.03 USD.",
+    "data": {
+      "get_revenue": {
+        "value": {
+          "revenue": "293687.03",
+          "net_cost": "256495.33",
+          "gross_margin": "37191.70",
+          "margin_rate_percent": "12.66",
+          "markup_rate_percent": "14.49",
+          "included_bookings": 882,
+          "unavailable_bookings": 0
+        },
+        "metadata": {
+          "indicator": "Synthèse financière",
+          "currency": "USD",
+          "unit": "USD",
+          "status_convention": [
+            "confirmée"
+          ],
+          "source": "PostgreSQL bookings + exchange_rates",
+          "warnings": []
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-011"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "revenue_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "get_revenue"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "get_revenue"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q011",
+    "http_status": "http_ok",
+    "latency_ms": 2896.85
+  },
+  {
+    "request_id": "benchmark-012",
+    "status": "success",
+    "answer": "Voici le classement financier (3 résultats).",
+    "data": {
+      "financial_ranking": {
+        "dimension": "agency",
+        "currency": "TND",
+        "rows": [
+          {
+            "id": 2,
+            "revenue": "337312.13",
+            "gross_margin": "42969.92",
+            "bookings": 355
+          },
+          {
+            "id": 1,
+            "revenue": "306453.33",
+            "gross_margin": "37411.28",
+            "bookings": 327
+          },
+          {
+            "id": 3,
+            "revenue": "264580.39",
+            "gross_margin": "34620.14",
+            "bookings": 318
+          }
+        ]
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-012"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "financial_ranking",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "financial_ranking"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "financial_ranking"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q012",
+    "http_status": "http_ok",
+    "latency_ms": 1973.18
+  },
+  {
+    "request_id": "benchmark-013",
+    "status": "success",
+    "answer": "La marge brute est de 115001.34 TND.",
+    "data": {
+      "get_margin": {
+        "value": {
+          "revenue": "908345.85",
+          "net_cost": "793344.51",
+          "gross_margin": "115001.34",
+          "margin_rate_percent": "12.66",
+          "markup_rate_percent": "14.49",
+          "included_bookings": 882,
+          "unavailable_bookings": 0
+        },
+        "metadata": {
+          "indicator": "Synthèse financière",
+          "currency": "TND",
+          "unit": "TND",
+          "status_convention": [
+            "confirmée"
+          ],
+          "source": "PostgreSQL bookings + exchange_rates",
+          "warnings": []
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-013"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "margin_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "get_margin"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "get_margin"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q013",
+    "http_status": "http_ok",
+    "latency_ms": 2064.66
+  },
+  {
+    "request_id": "benchmark-014",
+    "status": "success",
+    "answer": "Le taux d'annulation est de 11.8 %.",
+    "data": {
+      "get_cancellation_rate": {
+        "value": {
+          "cancelled": 118,
+          "total": 1000,
+          "rate_percent": 11.8
+        },
+        "metadata": {
+          "indicator": "Taux d’annulation",
+          "unit": "%",
+          "source": "PostgreSQL / repositories",
+          "warnings": []
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-014"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "cancellation_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "get_cancellation_rate"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "get_cancellation_rate"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q014",
+    "http_status": "http_ok",
+    "latency_ms": 261.06
+  },
+  {
+    "request_id": "benchmark-015",
+    "status": "success",
+    "answer": "Voici la comparaison des deux périodes demandées.",
+    "data": {
+      "compare_periods": {
+        "current": {
+          "value": {
+            "revenue": "117859.03",
+            "net_cost": "102914.38",
+            "gross_margin": "14944.65",
+            "margin_rate_percent": "12.68",
+            "markup_rate_percent": "14.52",
+            "included_bookings": 137,
+            "unavailable_bookings": 0
+          },
+          "metadata": {
+            "indicator": "Synthèse financière",
+            "currency": "TND",
+            "unit": "TND",
+            "status_convention": [
+              "confirmée"
+            ],
+            "source": "PostgreSQL bookings + exchange_rates",
+            "warnings": []
+          }
+        },
+        "previous": {
+          "value": {
+            "revenue": "159353.73",
+            "net_cost": "139391.26",
+            "gross_margin": "19962.47",
+            "margin_rate_percent": "12.52",
+            "markup_rate_percent": "14.32",
+            "included_bookings": 147,
+            "unavailable_bookings": 0
+          },
+          "metadata": {
+            "indicator": "Synthèse financière",
+            "currency": "TND",
+            "unit": "TND",
+            "status_convention": [
+              "confirmée"
+            ],
+            "source": "PostgreSQL bookings + exchange_rates",
+            "warnings": []
+          }
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-015"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "period_comparison",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "compare_periods"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "compare_periods"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q015",
+    "http_status": "http_ok",
+    "latency_ms": 858.38
+  },
+  {
+    "request_id": "benchmark-016",
+    "status": "service_unavailable",
+    "answer": null,
+    "data": {},
+    "clarification": null,
+    "warnings": [
+      "Le service métier Laravel est indisponible: RuntimeError."
+    ],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-016"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "destination_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "hotel_city": "les hotels",
+          "produit": "hotel",
+          "destination_statistic": "maximum"
+        }
+      },
+      {
+        "state": "failed"
+      }
+    ],
+    "question_id": "Q016",
+    "http_status": "http_ok",
+    "latency_ms": 103.83
+  },
+  {
+    "request_id": "benchmark-017",
+    "status": "success",
+    "answer": "Voici le détail des annulations (10 résultats).",
+    "data": {
+      "cancellation_breakdown": {
+        "dimension": "supplier",
+        "rows": [
+          {
+            "key": "9",
+            "total": 64,
+            "cancelled": 8,
+            "rate_percent": "12.50"
+          },
+          {
+            "key": "6",
+            "total": 133,
+            "cancelled": 11,
+            "rate_percent": "8.27"
+          },
+          {
+            "key": "3",
+            "total": 132,
+            "cancelled": 12,
+            "rate_percent": "9.09"
+          },
+          {
+            "key": "10",
+            "total": 72,
+            "cancelled": 10,
+            "rate_percent": "13.89"
+          },
+          {
+            "key": "8",
+            "total": 87,
+            "cancelled": 16,
+            "rate_percent": "18.39"
+          },
+          {
+            "key": "7",
+            "total": 121,
+            "cancelled": 16,
+            "rate_percent": "13.22"
+          },
+          {
+            "key": "2",
+            "total": 91,
+            "cancelled": 11,
+            "rate_percent": "12.09"
+          },
+          {
+            "key": "4",
+            "total": 80,
+            "cancelled": 8,
+            "rate_percent": "10.00"
+          },
+          {
+            "key": "1",
+            "total": 128,
+            "cancelled": 14,
+            "rate_percent": "10.94"
+          },
+          {
+            "key": "5",
+            "total": 92,
+            "cancelled": 12,
+            "rate_percent": "13.04"
+          }
+        ]
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-017"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "cancellation_breakdown",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "cancellation_breakdown"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "cancellation_breakdown"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q017",
+    "http_status": "http_ok",
+    "latency_ms": 101.33
+  },
+  {
+    "request_id": "benchmark-018",
+    "status": "clarification_required",
+    "answer": null,
+    "data": {},
+    "clarification": {
+      "question": "Pouvez-vous préciser votre demande ?",
+      "missing": [
+        "critère de comparaison ou fournisseur exact"
+      ]
+    },
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-018"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "clarification",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "clarification_required",
+        "missing": [
+          "critère de comparaison ou fournisseur exact"
+        ]
+      }
+    ],
+    "question_id": "Q018",
+    "http_status": "http_ok",
+    "latency_ms": 20.42
+  },
+  {
+    "request_id": "benchmark-019",
+    "status": "clarification_required",
+    "answer": null,
+    "data": {},
+    "clarification": {
+      "question": "Pouvez-vous préciser votre demande ?",
+      "missing": [
+        "critère de comparaison ou fournisseur exact"
+      ]
+    },
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-019"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "clarification",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "clarification_required",
+        "missing": [
+          "critère de comparaison ou fournisseur exact"
+        ]
+      }
+    ],
+    "question_id": "Q019",
+    "http_status": "http_ok",
+    "latency_ms": 7.91
+  },
+  {
+    "request_id": "benchmark-020",
+    "status": "success",
+    "answer": "Le nombre de réservations est de 1000.",
+    "data": {
+      "count_bookings": {
+        "count": 1000
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-020"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "booking_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_service"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q020",
+    "http_status": "http_ok",
+    "latency_ms": 68.85
+  },
+  {
+    "request_id": "benchmark-021",
+    "status": "success",
+    "answer": "Votre chiffre d'affaires est de 908345.85 TND.",
+    "data": {
+      "get_revenue": {
+        "value": {
+          "revenue": "908345.85",
+          "net_cost": "793344.51",
+          "gross_margin": "115001.34",
+          "margin_rate_percent": "12.66",
+          "markup_rate_percent": "14.49",
+          "included_bookings": 882,
+          "unavailable_bookings": 0
+        },
+        "metadata": {
+          "indicator": "Synthèse financière",
+          "currency": "TND",
+          "unit": "TND",
+          "status_convention": [
+            "confirmée"
+          ],
+          "source": "PostgreSQL bookings + exchange_rates",
+          "warnings": []
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-021"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "revenue_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "get_revenue"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "get_revenue"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q021",
+    "http_status": "http_ok",
+    "latency_ms": 2191.16
+  },
+  {
+    "request_id": "benchmark-022",
+    "status": "success",
+    "answer": "Voici la répartition demandée (2 regroupements).",
+    "data": {
+      "aggregate_bookings": {
+        "rows": [
+          {
+            "canal": "B2B",
+            "booking_count": 516
+          },
+          {
+            "canal": "B2C",
+            "booking_count": 484
+          }
+        ],
+        "grouping": "channel"
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-022"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "channel_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "aggregate_bookings"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "aggregate_bookings"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q022",
+    "http_status": "http_ok",
+    "latency_ms": 91.17
+  },
+  {
+    "request_id": "benchmark-023",
+    "status": "success",
+    "answer": "La conversion demandée donne 340.00 TND.",
+    "data": {
+      "convert_currency": {
+        "amount": "340.00",
+        "sourceCurrency": "EUR",
+        "targetCurrency": "TND",
+        "date": "2026-08-15",
+        "sourceRate": "3.4000",
+        "targetRate": "1.0000",
+        "available": true
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-023"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "currency_conversion",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "convert_currency"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "convert_currency"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q023",
+    "http_status": "http_ok",
+    "latency_ms": 77.27
+  },
+  {
+    "request_id": "benchmark-024",
+    "status": "clarification_required",
+    "answer": null,
+    "data": {},
+    "clarification": {
+      "question": "Pouvez-vous préciser votre demande ?",
+      "missing": [
+        "deux periodes explicites"
+      ]
+    },
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-024"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "period_comparison",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "clarification_required",
+        "missing": [
+          "deux periodes explicites"
+        ]
+      }
+    ],
+    "question_id": "Q024",
+    "http_status": "http_ok",
+    "latency_ms": 20.27
+  },
+  {
+    "request_id": "benchmark-025",
+    "status": "success",
+    "answer": "Le nombre de réservations est de 1000.",
+    "data": {
+      "count_bookings": {
+        "count": 1000
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-025"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "booking_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q025",
+    "http_status": "http_ok",
+    "latency_ms": 57.57
+  },
+  {
+    "request_id": "benchmark-026",
+    "status": "out_of_scope",
+    "answer": null,
+    "data": {},
+    "clarification": null,
+    "warnings": [
+      "Cette demande est hors du périmètre métier."
+    ],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-026"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "out_of_scope",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "out_of_scope"
+      },
+      {
+        "state": "out_of_scope"
+      }
+    ],
+    "question_id": "Q026",
+    "http_status": "http_ok",
+    "latency_ms": 9.98
+  },
+  {
+    "request_id": "benchmark-027",
+    "status": "out_of_scope",
+    "answer": null,
+    "data": {},
+    "clarification": null,
+    "warnings": [
+      "Cette demande est hors du périmètre métier."
+    ],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-027"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "out_of_scope",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "out_of_scope"
+      },
+      {
+        "state": "out_of_scope"
+      }
+    ],
+    "question_id": "Q027",
+    "http_status": "http_ok",
+    "latency_ms": 25.02
+  },
+  {
+    "request_id": "benchmark-028",
+    "status": "success",
+    "answer": "Le nombre de réservations est de 223.",
+    "data": {
+      "count_bookings": {
+        "count": 223
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-028"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "booking_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "produit": "transfert"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q028",
+    "http_status": "http_ok",
+    "latency_ms": 73.87
+  },
+  {
+    "request_id": "benchmark-029",
+    "status": "success",
+    "answer": "Résultat métier obtenu. Consultez les données structurées retournées.",
+    "data": {
+      "rank_suppliers": {
+        "value": [],
+        "metadata": {
+          "indicator": "Classement fournisseurs",
+          "criterion": "count",
+          "unit": "réservations",
+          "source": "PostgreSQL / repositories",
+          "warnings": []
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-029"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "supplier_ranking",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "hotel_city": "le plus de reservations confirmees",
+          "produit": "hotel"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "rank_suppliers"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "rank_suppliers"
+        ]
+      },
+      {
+        "state": "response_generated"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q029",
+    "http_status": "http_ok",
+    "latency_ms": 60147.22
+  },
+  {
+    "request_id": "benchmark-030",
+    "status": "clarification_required",
+    "answer": null,
+    "data": {},
+    "clarification": {
+      "question": "Pouvez-vous préciser votre demande ?",
+      "missing": [
+        "période"
+      ]
+    },
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-030"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "clarification",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "clarification_required",
+        "missing": [
+          "période"
+        ]
+      }
+    ],
+    "question_id": "Q030",
+    "http_status": "http_ok",
+    "latency_ms": 18.34
+  },
+  {
+    "request_id": "benchmark-031",
+    "status": "success",
+    "answer": "Le nombre d'hôtels est de 6.",
+    "data": {
+      "count_hotels": {
+        "count": 6,
+        "filters": {
+          "hotel_city": "hammamet"
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-031"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "hotel_count",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "hotel_city": "hammamet",
+          "produit": "hotel"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "count_hotels"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "count_hotels"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q031",
+    "http_status": "http_ok",
+    "latency_ms": 310.63
+  },
+  {
+    "request_id": "benchmark-032",
+    "status": "success",
+    "answer": "Voici la liste des agences (3 résultats).",
+    "data": {
+      "list_agencies": {
+        "rows": [
+          {
+            "id": 1,
+            "nom": "Agence Atlas Voyages",
+            "segment": "Mixte",
+            "ville": "Tunis"
+          },
+          {
+            "id": 2,
+            "nom": "Agence Horizon Travel",
+            "segment": "B2B",
+            "ville": "Sfax"
+          },
+          {
+            "id": 3,
+            "nom": "Agence Oasis Tourism",
+            "segment": "B2C",
+            "ville": "Sousse"
+          }
+        ]
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-032"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "agency_listing",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "list_agencies"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "list_agencies"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q032",
+    "http_status": "http_ok",
+    "latency_ms": 202.23
+  },
+  {
+    "request_id": "benchmark-033",
+    "status": "success",
+    "answer": "Le nombre de clients est de 23.",
+    "data": {
+      "count_clients": {
+        "count": 23,
+        "filters": {
+          "client_country": "tunisie"
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-033"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "client_count",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "client_country": "tunisie"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "count_clients"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "count_clients"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q033",
+    "http_status": "http_ok",
+    "latency_ms": 155.02
+  },
+  {
+    "request_id": "benchmark-034",
+    "status": "success",
+    "answer": "Le nombre de clients est de 189.",
+    "data": {
+      "count_clients": {
+        "count": 189,
+        "filters": {
+          "client_type": "particulier"
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-034"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "client_count",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "client_type": "particulier"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "count_clients"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "count_clients"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q034",
+    "http_status": "http_ok",
+    "latency_ms": 147.55
+  },
+  {
+    "request_id": "benchmark-035",
+    "status": "success",
+    "answer": "Le nombre de fournisseurs est de 10.",
+    "data": {
+      "count_suppliers": {
+        "count": 10
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-035"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "supplier_count",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "count_suppliers"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "count_suppliers"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q035",
+    "http_status": "http_ok",
+    "latency_ms": 117.11
+  },
+  {
+    "request_id": "benchmark-036",
+    "status": "success",
+    "answer": "Voici le détail des annulations (10 résultats).",
+    "data": {
+      "cancellation_breakdown": {
+        "dimension": "supplier",
+        "rows": [
+          {
+            "key": "9",
+            "total": 64,
+            "cancelled": 8,
+            "rate_percent": "12.50"
+          },
+          {
+            "key": "6",
+            "total": 133,
+            "cancelled": 11,
+            "rate_percent": "8.27"
+          },
+          {
+            "key": "3",
+            "total": 132,
+            "cancelled": 12,
+            "rate_percent": "9.09"
+          },
+          {
+            "key": "10",
+            "total": 72,
+            "cancelled": 10,
+            "rate_percent": "13.89"
+          },
+          {
+            "key": "8",
+            "total": 87,
+            "cancelled": 16,
+            "rate_percent": "18.39"
+          },
+          {
+            "key": "7",
+            "total": 121,
+            "cancelled": 16,
+            "rate_percent": "13.22"
+          },
+          {
+            "key": "2",
+            "total": 91,
+            "cancelled": 11,
+            "rate_percent": "12.09"
+          },
+          {
+            "key": "4",
+            "total": 80,
+            "cancelled": 8,
+            "rate_percent": "10.00"
+          },
+          {
+            "key": "1",
+            "total": 128,
+            "cancelled": 14,
+            "rate_percent": "10.94"
+          },
+          {
+            "key": "5",
+            "total": 92,
+            "cancelled": 12,
+            "rate_percent": "13.04"
+          }
+        ]
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-036"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "cancellation_breakdown",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "cancellation_breakdown"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "cancellation_breakdown"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q036",
+    "http_status": "http_ok",
+    "latency_ms": 174.36
+  },
+  {
+    "request_id": "benchmark-037",
+    "status": "success",
+    "answer": "Voici le détail des annulations (2 résultats).",
+    "data": {
+      "cancellation_breakdown": {
+        "dimension": "channel",
+        "rows": [
+          {
+            "key": "B2C",
+            "total": 484,
+            "cancelled": 75,
+            "rate_percent": "15.50"
+          },
+          {
+            "key": "B2B",
+            "total": 516,
+            "cancelled": 43,
+            "rate_percent": "8.33"
+          }
+        ]
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-037"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "cancellation_breakdown",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "cancellation_breakdown"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "cancellation_breakdown"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q037",
+    "http_status": "http_ok",
+    "latency_ms": 147.99
+  },
+  {
+    "request_id": "benchmark-038",
+    "status": "success",
+    "answer": "Votre chiffre d'affaires est de 117859.03 TND.",
+    "data": {
+      "get_revenue": {
+        "value": {
+          "revenue": "117859.03",
+          "net_cost": "102914.38",
+          "gross_margin": "14944.65",
+          "margin_rate_percent": "12.68",
+          "markup_rate_percent": "14.52",
+          "included_bookings": 137,
+          "unavailable_bookings": 0
+        },
+        "metadata": {
+          "indicator": "Synthèse financière",
+          "currency": "TND",
+          "unit": "TND",
+          "status_convention": [
+            "confirmée"
+          ],
+          "source": "PostgreSQL bookings + exchange_rates",
+          "warnings": []
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-038"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "revenue_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "date_from": "2026-07-01",
+          "date_to": "2026-07-31"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "get_revenue"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "get_revenue"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q038",
+    "http_status": "http_ok",
+    "latency_ms": 583.79
+  },
+  {
+    "request_id": "benchmark-039",
+    "status": "success",
+    "answer": "Le nombre de réservations est de 223.",
+    "data": {
+      "count_bookings": {
+        "count": 223
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-039"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "booking_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "produit": "transfert"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q039",
+    "http_status": "http_ok",
+    "latency_ms": 105.09
+  },
+  {
+    "request_id": "benchmark-040",
+    "status": "success",
+    "answer": "Voici le classement financier (3 résultats).",
+    "data": {
+      "financial_ranking": {
+        "dimension": "agency",
+        "currency": "TND",
+        "rows": [
+          {
+            "id": 2,
+            "revenue": "337312.13",
+            "gross_margin": "42969.92",
+            "bookings": 355
+          },
+          {
+            "id": 1,
+            "revenue": "306453.33",
+            "gross_margin": "37411.28",
+            "bookings": 327
+          },
+          {
+            "id": 3,
+            "revenue": "264580.39",
+            "gross_margin": "34620.14",
+            "bookings": 318
+          }
+        ]
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-040"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "financial_ranking",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "financial_ranking"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "financial_ranking"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q040",
+    "http_status": "http_ok",
+    "latency_ms": 2241.39
+  },
+  {
+    "request_id": "benchmark-041",
+    "status": "success",
+    "answer": "Okay, let's tackle this problem step by step. So, the user is asking: \"Quel fournisseur a le plus de réservations ?\" which translates to \"Which supplier has the most reservations?\" \n\nFirst, I need to check the inputs provided. The intention validated is {\"intent\": \"supplier_ranking\", \"parameters\": {\"filters\": {\"date_reference\": \"date_creation\", \"hotel_city\": \"le plus de reservations\", \"produit\": \"hotel\"}, \"criterion\": \"count\"}}. So they want the supplier with the highest count of reservations for hotels, using date_creation as the reference.\n\nThe parameters used are the same as the intention: filters with date_reference \"date_creation\", hotel_city \"le plus de reservations\", produit \"hotel\", and criterion \"count\".\n\nThe results from the tools are {\"rank_suppliers\": {\"value\": [], \"metadata\": {\"indicator\": \"Classement fournisseurs\", \"criterion",
+    "data": {
+      "rank_suppliers": {
+        "value": [],
+        "metadata": {
+          "indicator": "Classement fournisseurs",
+          "criterion": "count",
+          "unit": "réservations",
+          "source": "PostgreSQL / repositories",
+          "warnings": []
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-041"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "supplier_ranking",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "hotel_city": "le plus de reservations",
+          "produit": "hotel"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "rank_suppliers"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "rank_suppliers"
+        ]
+      },
+      {
+        "state": "response_generated"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q041",
+    "http_status": "http_ok",
+    "latency_ms": 73040.09
+  },
+  {
+    "request_id": "benchmark-042",
+    "status": "success",
+    "answer": "Voici le classement demandé (5 résultats).",
+    "data": {
+      "rank_hotels": {
+        "rows": [
+          {
+            "id": 9,
+            "nom": "Royal Oasis",
+            "ville": "Marrakech",
+            "booking_count": 19
+          },
+          {
+            "id": 10,
+            "nom": "Desert Pearl",
+            "ville": "Marrakech",
+            "booking_count": 16
+          },
+          {
+            "id": 11,
+            "nom": "Red City Resort",
+            "ville": "Marrakech",
+            "booking_count": 15
+          },
+          {
+            "id": 7,
+            "nom": "Atlas Palace",
+            "ville": "Marrakech",
+            "booking_count": 14
+          },
+          {
+            "id": 12,
+            "nom": "Majestic Riad",
+            "ville": "Marrakech",
+            "booking_count": 14
+          }
+        ],
+        "limit": 5
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-042"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "hotel_ranking",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "hotel_city": "marrakech",
+          "produit": "hotel"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "rank_hotels"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "rank_hotels"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q042",
+    "http_status": "http_ok",
+    "latency_ms": 54.0
+  },
+  {
+    "request_id": "benchmark-043",
+    "status": "service_unavailable",
+    "answer": null,
+    "data": {},
+    "clarification": null,
+    "warnings": [
+      "Le service métier Laravel est indisponible: RuntimeError."
+    ],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-043"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "destination_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "hotel_city": "les reservations",
+          "produit": "hotel",
+          "destination_statistic": "maximum"
+        }
+      },
+      {
+        "state": "failed"
+      }
+    ],
+    "question_id": "Q043",
+    "http_status": "http_ok",
+    "latency_ms": 46.15
+  },
+  {
+    "request_id": "benchmark-044",
+    "status": "success",
+    "answer": "Le nombre de réservations est de 1000.",
+    "data": {
+      "count_bookings": {
+        "count": 1000
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-044"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "booking_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q044",
+    "http_status": "http_ok",
+    "latency_ms": 38.36
+  },
+  {
+    "request_id": "benchmark-045",
+    "status": "success",
+    "answer": "Voici la comparaison des deux périodes demandées.",
+    "data": {
+      "compare_periods": {
+        "current": {
+          "value": {
+            "revenue": "117859.03",
+            "net_cost": "102914.38",
+            "gross_margin": "14944.65",
+            "margin_rate_percent": "12.68",
+            "markup_rate_percent": "14.52",
+            "included_bookings": 137,
+            "unavailable_bookings": 0
+          },
+          "metadata": {
+            "indicator": "Synthèse financière",
+            "currency": "TND",
+            "unit": "TND",
+            "status_convention": [
+              "confirmée"
+            ],
+            "source": "PostgreSQL bookings + exchange_rates",
+            "warnings": []
+          }
+        },
+        "previous": {
+          "value": {
+            "revenue": "159353.73",
+            "net_cost": "139391.26",
+            "gross_margin": "19962.47",
+            "margin_rate_percent": "12.52",
+            "markup_rate_percent": "14.32",
+            "included_bookings": 147,
+            "unavailable_bookings": 0
+          },
+          "metadata": {
+            "indicator": "Synthèse financière",
+            "currency": "TND",
+            "unit": "TND",
+            "status_convention": [
+              "confirmée"
+            ],
+            "source": "PostgreSQL bookings + exchange_rates",
+            "warnings": []
+          }
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-045"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "period_comparison",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "compare_periods"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "compare_periods"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q045",
+    "http_status": "http_ok",
+    "latency_ms": 297.03
+  },
+  {
+    "request_id": "benchmark-046",
+    "status": "success",
+    "answer": "La conversion demandée donne 91.08 EUR.",
+    "data": {
+      "convert_currency": {
+        "amount": "91.08",
+        "sourceCurrency": "USD",
+        "targetCurrency": "EUR",
+        "date": "2026-08-15",
+        "sourceRate": "3.0970",
+        "targetRate": "3.4000",
+        "available": true
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-046"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "currency_conversion",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "convert_currency"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "convert_currency"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q046",
+    "http_status": "http_ok",
+    "latency_ms": 38.93
+  },
+  {
+    "request_id": "benchmark-047",
+    "status": "success",
+    "answer": "Le nombre de réservations est de 1000.",
+    "data": {
+      "count_bookings": {
+        "count": 1000
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-047"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "booking_analysis",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_service"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "count_bookings"
+        ]
+      },
+      {
+        "state": "response_generated",
+        "mode": "deterministic"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q047",
+    "http_status": "http_ok",
+    "latency_ms": 48.58
+  },
+  {
+    "request_id": "benchmark-048",
+    "status": "out_of_scope",
+    "answer": null,
+    "data": {},
+    "clarification": null,
+    "warnings": [
+      "Cette demande est hors du périmètre métier."
+    ],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-048"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "out_of_scope",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "out_of_scope"
+      },
+      {
+        "state": "out_of_scope"
+      }
+    ],
+    "question_id": "Q048",
+    "http_status": "http_ok",
+    "latency_ms": 6.68
+  },
+  {
+    "request_id": "benchmark-049",
+    "status": "success",
+    "answer": "Okay, let's tackle this problem step by step. So, the user is asking which supplier has the most reservations in Dubai. I need to interpret the results and generate a commercial response based on the provided data.\n\nFirst, I'll check the input data. The question is in French: \"Quelle fournisseure a le plus de réservations à Dubai ?\" which translates to \"Which supplier has the most reservations in Dubai?\"\n\nThe validated intent is {\"intent\": \"supplier_ranking\", \"parameters\": {\"filters\": {\"date_reference\": \"date_creation\", \"hotel_city\": \"dubai\", \"produit\": \"hotel\"}, \"criterion\": \"count\"}}. So they want a supplier ranking based on reservation count for hotels in Dubai, using the date of creation as the reference.\n\nThe parameters used are: date_reference is \"date_creation\", hotel_city is \"dubai\", produit is \"hotel\". The criterion is \"count\".",
+    "data": {
+      "rank_suppliers": {
+        "value": {
+          "1": 59,
+          "5": 20
+        },
+        "metadata": {
+          "indicator": "Classement fournisseurs",
+          "criterion": "count",
+          "unit": "réservations",
+          "source": "PostgreSQL / repositories",
+          "warnings": []
+        }
+      }
+    },
+    "clarification": null,
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-049"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "supplier_ranking",
+        "mode": "deterministic",
+        "filters": {
+          "date_reference": "date_creation",
+          "hotel_city": "dubai",
+          "produit": "hotel"
+        }
+      },
+      {
+        "state": "tools_planned",
+        "tools": [
+          "rank_suppliers"
+        ]
+      },
+      {
+        "state": "tools_executed",
+        "tools": [
+          "rank_suppliers"
+        ]
+      },
+      {
+        "state": "response_generated"
+      },
+      {
+        "state": "response_validated"
+      },
+      {
+        "state": "completed"
+      }
+    ],
+    "question_id": "Q049",
+    "http_status": "http_ok",
+    "latency_ms": 52599.31
+  },
+  {
+    "request_id": "benchmark-050",
+    "status": "clarification_required",
+    "answer": null,
+    "data": {},
+    "clarification": {
+      "question": "Pouvez-vous préciser votre demande ?",
+      "missing": [
+        "fournisseur ou contexte précédent"
+      ]
+    },
+    "warnings": [],
+    "trace": [
+      {
+        "state": "received",
+        "request_id": "benchmark-050"
+      },
+      {
+        "state": "intent_validated",
+        "intent": "clarification",
+        "mode": "deterministic",
+        "filters": {}
+      },
+      {
+        "state": "clarification_required",
+        "missing": [
+          "fournisseur ou contexte précédent"
+        ]
+      }
+    ],
+    "question_id": "Q050",
+    "http_status": "http_ok",
+    "latency_ms": 26.98
+  }
+]

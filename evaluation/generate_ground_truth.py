@@ -35,6 +35,7 @@ rates = {(r["date_taux"], r["devise"]): d(r["taux_tnd"]) for r in read("exchange
 suppliers = {r["id"]: r for r in read("fournisseurs.csv")}
 agencies = {r["id"]: r for r in read("agencies.csv")}
 hotels = {r["id"]: r for r in read("hotels.csv")}
+clients = {r["id"]: r for r in read("clients.csv")}
 
 
 def creation_rows(rows=None):
@@ -137,6 +138,9 @@ for q in json.loads((ROOT / "evaluation" / "questions.json").read_text(encoding=
     elif q["question_id"] == "Q015":
         jul = in_range(bookings, date(2026,7,1), date(2026,7,31)); august = in_range(bookings, date(2026,8,1), date(2026,8,31))
         expected = success({"2026-07":money(revenue(jul)), "2026-08":money(revenue(august))}, period=["2026-07-01","2026-08-31"])
+    elif q["question_id"] == "Q016":
+        destinations = [hotels[r["hotel_id"]]["ville"] for r in bookings if r["hotel_id"]]
+        expected = success(counts([{"destination": value} for value in destinations], "destination"), {"product":"hotel"})
     elif q["question_id"] == "Q017":
         expected = success(counts([r for r in bookings if r["statut"] == "annulée"], "fournisseur_id"), {"status":"annulée"})
     elif q["question_id"] == "Q020":
@@ -157,6 +161,51 @@ for q in json.loads((ROOT / "evaluation" / "questions.json").read_text(encoding=
         rows = [r for r in bookings if r["statut"] == "confirmée"]
         totals = counts(rows, "fournisseur_id"); top = max(totals, key=totals.get)
         expected = success({"supplier_id":top,"supplier_name":suppliers[top]["nom"],"count":totals[top]}, {"status":"confirmée"})
+    elif q["question_id"] == "Q031":
+        rows = [r for r in bookings if r["hotel_id"] and hotels.get(r["hotel_id"], {}).get("ville", "").casefold() == "hammamet"]
+        expected = success({"count": len(rows)}, {"product":"hotel", "city":"Hammamet"})
+    elif q["question_id"] == "Q032":
+        expected = success({"rows": list(agencies.values())})
+    elif q["question_id"] == "Q033":
+        expected = success({"count": sum(r["pays"].casefold() == "tunisie" for r in clients.values())}, {"country":"Tunisie"})
+    elif q["question_id"] == "Q034":
+        expected = success({"count": sum(r["type"].casefold() == "particulier" for r in clients.values())}, {"client_type":"particulier"})
+    elif q["question_id"] == "Q035":
+        expected = success({"count": len(suppliers)})
+    elif q["question_id"] == "Q036":
+        expected = success({sid: cancellation([r for r in bookings if r["fournisseur_id"] == sid]) for sid in suppliers})
+    elif q["question_id"] == "Q037":
+        expected = success(cancellation([r for r in bookings if r["canal"] == "B2B"]), {"channel":"B2B"})
+    elif q["question_id"] == "Q038":
+        rows = [r for r in in_range(bookings, date(2026, 7, 1), date(2026, 7, 31)) if r["produit"] == "hotel"]
+        expected = success({"revenue": money(revenue(rows))}, {"product":"hotel"}, ["2026-07-01", "2026-07-31"])
+    elif q["question_id"] == "Q039":
+        expected = success({"gross_margin": money(margin([r for r in bookings if r["produit"] == "transfert"]))}, {"product":"transfert"})
+    elif q["question_id"] == "Q040":
+        totals = {aid: revenue([r for r in bookings if r["agence_id"] == aid]) for aid in agencies}
+        expected = success({aid: money(value) for aid, value in sorted(totals.items(), key=lambda item: item[1], reverse=True)}, {"dimension":"agency"})
+    elif q["question_id"] == "Q041":
+        totals = counts(bookings, "fournisseur_id"); top = max(totals, key=totals.get)
+        expected = success({"supplier_id": top, "supplier_name": suppliers[top]["nom"], "count": totals[top]})
+    elif q["question_id"] == "Q042":
+        rows = [r for r in bookings if r["hotel_id"] and hotels.get(r["hotel_id"], {}).get("ville", "").casefold() == "marrakech"]
+        expected = success(counts(rows, "hotel_id"), {"city":"Marrakech"})
+    elif q["question_id"] == "Q043":
+        destinations = [hotels[r["hotel_id"]]["ville"] for r in bookings if r["hotel_id"]]
+        expected = success(counts([{"destination": value} for value in destinations], "destination"), {"product":"hotel"})
+    elif q["question_id"] == "Q044":
+        expected = success({m: len([r for r in bookings if r["date_creation"].startswith(m)]) for m in sorted({r["date_creation"][:7] for r in bookings})})
+    elif q["question_id"] == "Q045":
+        jul = in_range(bookings, date(2026, 7, 1), date(2026, 7, 31)); august = in_range(bookings, date(2026, 8, 1), date(2026, 8, 31))
+        expected = success({"2026-07": money(revenue(jul)), "2026-08": money(revenue(august))}, period=["2026-07-01", "2026-08-31"])
+    elif q["question_id"] == "Q046":
+        expected = success({"amount_source":"100.00", "amount_target":money(d(100) * rates[("2026-08-15", "USD")] / rates[("2026-08-15", "EUR")])}, currency="EUR")
+    elif q["question_id"] == "Q047":
+        expected = success({"date_reference":"date_service", "count":len(bookings)}, {"date_reference":"date_service"})
+    elif q["question_id"] == "Q049":
+        rows = [r for r in bookings if r["hotel_id"] and hotels.get(r["hotel_id"], {}).get("ville", "").casefold() == "dubai"]
+        totals = counts(rows, "fournisseur_id")
+        expected = success({sid: {"supplier_name": suppliers[sid]["nom"], "count": count} for sid, count in totals.items()}, {"city":"Dubai"})
     expected.update({"question_id":q["question_id"], "question":q["question"], "category":q["category"], "reference_date":str(REFERENCE_DATE), "numerical_tolerance":TOLERANCE, "reference_sql":f"-- Independent ground truth for {q['question_id']}\nSELECT ...;"})
     gt.append(expected)
 

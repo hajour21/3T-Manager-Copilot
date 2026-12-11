@@ -1,6 +1,6 @@
 from typing import Any, Literal
 
-from pydantic import BaseModel, Field, field_validator
+from pydantic import AliasChoices, BaseModel, Field, field_validator
 
 
 ChatStatus = Literal["success", "clarification_required", "no_data", "out_of_scope", "unauthorized", "service_unavailable", "error"]
@@ -9,7 +9,7 @@ ChatStatus = Literal["success", "clarification_required", "no_data", "out_of_sco
 class Scope(BaseModel):
     user_id: int | None = None
     role: str | None = None
-    agency_ids: list[int] = Field(default_factory=list)
+    agency_ids: list[int] | None = None
 
 
 class ChatRequest(BaseModel):
@@ -20,7 +20,7 @@ class ChatRequest(BaseModel):
     period: dict[str, Any] | None = None
     preferred_currency: Literal["EUR", "USD", "TND"] | None = None
     visualization: Literal["auto", "table", "chart", "none"] = "auto"
-    scope: Scope = Field(default_factory=Scope)
+    scope: Scope = Field(default_factory=Scope, validation_alias=AliasChoices("scope", "authorized_scope"))
     clarification_response: str | None = Field(default=None, max_length=1000)
 
     @field_validator("question")
@@ -39,6 +39,8 @@ class ChatResponse(BaseModel):
     clarification: dict[str, Any] | None = None
     warnings: list[str] = Field(default_factory=list)
     trace: list[dict[str, Any]] = Field(default_factory=list)
+    state: str = "completed"
+    metadata: dict[str, Any] = Field(default_factory=dict)
 
 
 class ToolDefinition(BaseModel):

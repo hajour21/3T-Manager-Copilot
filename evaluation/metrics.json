@@ -1,0 +1,169 @@
+{
+  "generated_at": "2026-12-11T12:30:30.568618+00:00",
+  "model": "qwen3:4b",
+  "dataset": {
+    "cases": 50,
+    "source": "evaluation/questions.json + ground_truth.json"
+  },
+  "overall_accuracy": {
+    "value": 0.92,
+    "numerator": 46,
+    "denominator": 50,
+    "method": "actual status equals ground_truth status"
+  },
+  "numerical_accuracy": "Non mesuré: le ground truth ne définit pas de correspondance de schéma entre chaque résultat attendu et chaque outil; aucune valeur n'est inventée",
+  "parameter_accuracy": {
+    "value": 0.8,
+    "numerator": 40,
+    "denominator": 50,
+    "method": "ground-truth filters compared to intent_validated trace after documented aliases"
+  },
+  "clarification_accuracy": {
+    "value": 1.0,
+    "numerator": 5,
+    "denominator": 5,
+    "method": "expected clarification status reproduced"
+  },
+  "refusal_accuracy": {
+    "value": 1.0,
+    "numerator": 3,
+    "denominator": 3,
+    "method": "expected out_of_scope status reproduced"
+  },
+  "hallucination_rate": {
+    "value": 0.04,
+    "numerator": 2,
+    "denominator": 50,
+    "method": "heuristic detection of leaked English chain-of-thought marker; not a complete semantic hallucination detector"
+  },
+  "error_rate": {
+    "value": 0.12,
+    "numerator": 6,
+    "denominator": 50,
+    "method": "status mismatch or reasoning leakage détecté"
+  },
+  "latency_ms": {
+    "min": 6.68,
+    "mean": 5425.19,
+    "median": 132.33,
+    "p95": 60147.22,
+    "max": 73040.09,
+    "n": 50,
+    "timeout_seconds": 90
+  },
+  "tool_calling_accuracy": "Non mesuré: ground_truth.json ne contient pas d'outil attendu par question",
+  "resource_tokens": "Non mesuré: le endpoint ne retourne pas de compte de tokens Ollama",
+  "by_category": {
+    "agencies": {
+      "cases": 1,
+      "status_correct": 1,
+      "status_accuracy": 1.0,
+      "failures": []
+    },
+    "bookings": {
+      "cases": 5,
+      "status_correct": 5,
+      "status_accuracy": 1.0,
+      "failures": []
+    },
+    "cancellations": {
+      "cases": 5,
+      "status_correct": 5,
+      "status_accuracy": 1.0,
+      "failures": []
+    },
+    "clarification": {
+      "cases": 4,
+      "status_correct": 4,
+      "status_accuracy": 1.0,
+      "failures": []
+    },
+    "clients": {
+      "cases": 2,
+      "status_correct": 2,
+      "status_accuracy": 1.0,
+      "failures": []
+    },
+    "comparison": {
+      "cases": 5,
+      "status_correct": 3,
+      "status_accuracy": 0.6,
+      "failures": [
+        "Q002",
+        "Q024"
+      ]
+    },
+    "currency": {
+      "cases": 2,
+      "status_correct": 2,
+      "status_accuracy": 1.0,
+      "failures": []
+    },
+    "destination": {
+      "cases": 2,
+      "status_correct": 0,
+      "status_accuracy": 0.0,
+      "failures": [
+        "Q016",
+        "Q043"
+      ]
+    },
+    "finance": {
+      "cases": 6,
+      "status_correct": 6,
+      "status_accuracy": 1.0,
+      "failures": []
+    },
+    "finance_follow_up": {
+      "cases": 1,
+      "status_correct": 1,
+      "status_accuracy": 1.0,
+      "failures": []
+    },
+    "finance_trend": {
+      "cases": 1,
+      "status_correct": 1,
+      "status_accuracy": 1.0,
+      "failures": []
+    },
+    "hotels": {
+      "cases": 1,
+      "status_correct": 1,
+      "status_accuracy": 1.0,
+      "failures": []
+    },
+    "ranking": {
+      "cases": 9,
+      "status_correct": 9,
+      "status_accuracy": 1.0,
+      "failures": [
+        "Q041",
+        "Q049"
+      ]
+    },
+    "security": {
+      "cases": 3,
+      "status_correct": 3,
+      "status_accuracy": 1.0,
+      "failures": []
+    },
+    "suppliers": {
+      "cases": 1,
+      "status_correct": 1,
+      "status_accuracy": 1.0,
+      "failures": []
+    },
+    "trend": {
+      "cases": 2,
+      "status_correct": 2,
+      "status_accuracy": 1.0,
+      "failures": []
+    }
+  },
+  "status_counts": {
+    "success": 38,
+    "clarification_required": 7,
+    "service_unavailable": 2,
+    "out_of_scope": 3
+  }
+}
