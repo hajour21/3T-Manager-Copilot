@@ -1,0 +1,23 @@
+@startuml
+title Activité de traitement IA
+start
+:Recevoir ChatRequest;
+:Sanitiser texte et contexte;
+if (Fallback déterministe ?) then (oui)
+ :Construire intention et filtres;
+else (non)
+ :Appeler Ollama;
+ :Parser JSON/intention;
+endif
+:Valider intention et arguments;
+if (Clarification ?) then (oui)
+ :Retourner clarification_required;
+stop
+else (non)
+ :Exécuter outil Laravel;
+ :Calculer via PostgreSQL;
+ :Générer réponse et visualisation;
+ :Ajouter trace;
+stop
+endif
+@enduml

@@ -1,0 +1,14 @@
+@startuml
+title Classes métier reconstruites
+class Agency { id; nom; segment; ville }
+class Client { id; type; pays }
+class Supplier { id; nom; type; pays }
+class Hotel { id; nom; ville; etoiles; fournisseur_id }
+class Booking { id; dates; produit; statut; canal; prix_net; prix_vente; devise }
+class ExchangeRate { date_taux; devise; taux_tnd }
+Supplier "1" -- "0..*" Hotel
+Agency "1" -- "0..*" Booking
+Client "1" -- "0..*" Booking
+Supplier "1" -- "0..*" Booking
+Hotel "0..1" -- "0..*" Booking
+@enduml

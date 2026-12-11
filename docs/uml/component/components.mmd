@@ -1,0 +1,12 @@
+```mermaid
+flowchart LR
+UI[React UI] --> API[Laravel REST]
+API --> AUTH[Sanctum/Auth]
+API --> CHAT[ChatService]
+CHAT --> AI[FastAPI Orchestrator]
+AI --> PROMPTS[Prompt Registry]
+AI --> OLLAMA[Ollama]
+CHAT --> TOOLS[ToolRegistryService]
+TOOLS --> BDB[(Business PostgreSQL)]
+API --> ADB[(Application PostgreSQL)]
+```

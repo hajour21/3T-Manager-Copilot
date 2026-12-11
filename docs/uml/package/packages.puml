@@ -1,0 +1,11 @@
+@startuml
+title Packages du système
+package Frontend { [routes] [pages] [layout] [api client] }
+package Laravel { [controllers] [services] [repositories] [middleware] }
+package AI { [routes] [orchestration] [prompts] [providers] [validators] [memory] }
+package Data { [application PostgreSQL] [business PostgreSQL] }
+Frontend --> Laravel
+Laravel --> AI
+Laravel --> Data
+AI --> Laravel
+@enduml

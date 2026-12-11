@@ -1,0 +1,14 @@
+ID,Epic,User Story,Acteur,Priorité,Statut,Référence
+US-001,EPIC-01,Se connecter,Utilisateur,Must,Implémentée,AuthController routes/api.php
+US-002,EPIC-02,Créer une conversation,Utilisateur,Must,Implémentée,ConversationController
+US-003,EPIC-03,Poser une question métier,Utilisateur,Must,Implémentée,ChatController orchestration.py
+US-004,EPIC-04,Analyser CA et marge,Utilisateur,Must,Implémentée,FinancialService ToolRegistryService
+US-005,EPIC-04,Analyser réservations et produits,Utilisateur,Must,Implémentée,BookingRepository
+US-006,EPIC-04,Classer fournisseurs et hôtels,Utilisateur,Should,Implémentée,AdvancedAnalyticsService
+US-007,EPIC-04,Analyser clients agrégés,Utilisateur,Should,Implémentée,CustomerService customerBreakdown
+US-008,EPIC-04,Analyser prix et devises,Utilisateur,Should,Implémentée,priceAnalysis CurrencyService
+US-009,EPIC-05,Afficher tableaux et graphiques,Utilisateur,Should,Partielle,VisualizationService ConversationPage
+US-010,EPIC-06,Refuser SQL et PII,Système,Must,Implémentée,QueryAllowList pii_sanitizer
+US-011,EPIC-01,Administrer utilisateurs,ADMIN,Should,Implémentée,AdminUserController
+US-012,EPIC-07,Exécuter le benchmark,Ingénieur,Could,Partielle,evaluation/evaluate.py
+US-013,EPIC-08,Démarrer en Docker,Ingénieur,Must,Implémentée,docker-compose.yml

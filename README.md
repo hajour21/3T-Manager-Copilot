@@ -1,5 +1,23 @@
 # 3T Manager Copilot
 
+## Demarrage local fonctionnel (Windows)
+
+Lancez tous les services avec PowerShell depuis la racine :
+
+```powershell
+powershell -ExecutionPolicy Bypass -File .\scripts\start-local.ps1
+```
+
+Le demarrage utilise deux ports Laravel pour eviter le blocage des appels internes IA sous Windows :
+
+- frontend : http://127.0.0.1:5173
+- Laravel public : http://127.0.0.1:8080
+- Laravel interne outils : http://127.0.0.1:8081
+- FastAPI IA : http://127.0.0.1:8101
+- Ollama : http://127.0.0.1:11434
+
+Compte de demonstration : `admin.demo@3t.local` / `3T-Demo-Admin-2026!`.
+
 # 3T Manager Copilot
 
 Plateforme de pilotage 3T composée de :

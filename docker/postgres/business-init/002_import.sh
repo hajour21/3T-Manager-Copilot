@@ -18,4 +18,4 @@ psql -v ON_ERROR_STOP=1 --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" <<'S
 \copy bookings FROM '/seed/bookings.csv' WITH (FORMAT csv, HEADER true, ENCODING 'UTF8')
 SQL
 
-psql -v ON_ERROR_STOP=1 -v readonly_password="$BUSINESS_READONLY_PASSWORD" --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" -f /docker-entrypoint-initdb.d/003_analytics.sql
+psql -v ON_ERROR_STOP=1 -v readonly_password="$BUSINESS_READONLY_PASSWORD" --username "$POSTGRES_USER" --dbname "$POSTGRES_DB" -f /docker-entrypoint-initdb.d/003_analytics.psql

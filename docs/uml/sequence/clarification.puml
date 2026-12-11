@@ -1,0 +1,17 @@
+@startuml
+title Clarification et reprise
+actor Utilisateur
+participant React
+participant Laravel
+participant FastAPI
+Utilisateur -> React: question ambiguë
+React -> Laravel: POST /chat
+Laravel -> FastAPI: ChatRequest
+FastAPI --> Laravel: clarification_required + missing_parameters
+Laravel --> React: demande de précision
+Utilisateur -> React: précision
+React -> Laravel: POST /chat avec contexte
+Laravel -> FastAPI: nouvelle question
+FastAPI --> Laravel: résultat métier
+Laravel --> React: réponse validée
+@enduml

@@ -1,0 +1,20 @@
+@startuml
+title Services Laravel et IA
+class ChatController
+class ChatService
+class FastApiGateway
+class ToolRegistryService
+class AdvancedAnalyticsService
+class BookingRepository
+class CurrencyService
+class Orchestrator
+class OllamaProvider
+ChatController --> ChatService
+ChatService --> FastApiGateway
+FastApiGateway --> Orchestrator
+Orchestrator --> OllamaProvider
+Orchestrator --> ToolRegistryService
+ToolRegistryService --> AdvancedAnalyticsService
+AdvancedAnalyticsService --> BookingRepository
+AdvancedAnalyticsService --> CurrencyService
+@enduml

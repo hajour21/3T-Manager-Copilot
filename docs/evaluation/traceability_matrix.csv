@@ -1,0 +1,8 @@
+Exigence 3T,Besoin,Composant,Test,Statut
+Architecture multi-service,BF-004,React Laravel FastAPI Compose,scripts/e2e_smoke.py,Vérifié
+Données métier générées,BF-005,PostgreSQL business-init,SQL health,Echantillon vérifié
+LLM local,BF-004,ai-service Ollama,health + E2E,Vérifié localement
+Tool calling,BF-004,ToolRegistryService orchestration.py,tests internes,Partiel
+Protection PII,BF-015,pii_sanitizer + refus,tests/test_pii_sanitizer.py,Vérifié sur motifs testés
+Évaluation 20+ questions,EPIC-07,evaluation/,evaluate.py,Jeu présent benchmark complet non mesuré
+Installation reproductible,EPIC-08,Docker Compose,health/E2E,Vérifié localement

@@ -1,0 +1,16 @@
+@startuml
+title Authentification
+actor Utilisateur
+participant React
+participant Laravel
+database ApplicationDB
+Utilisateur -> React: email + mot de passe
+React -> Laravel: GET /sanctum/csrf-cookie
+Laravel --> React: XSRF-TOKEN
+React -> Laravel: POST /api/v1/auth/login
+Laravel -> ApplicationDB: vérifier User
+ApplicationDB --> Laravel: compte actif
+Laravel --> React: session Sanctum
+React -> Laravel: GET /api/v1/auth/me
+Laravel --> React: profil
+@enduml

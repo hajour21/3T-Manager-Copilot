@@ -1,47 +1,31 @@
-# Schéma PostgreSQL — état de validation
+# Schéma PostgreSQL réel
 
-## Statut
+La base métier est initialisée par `docker/postgres/business-init/001_schema.sql` et enrichie par `003_analytics.psql`. La base application est distincte et porte les migrations Laravel.
 
-Le schéma PostgreSQL réel n’a pas pu être inspecté pendant la Mission 02. Le port `localhost:5432` répond, mais aucune connexion authentifiée à `3t_manager_copilot` n’est disponible dans l’environnement. Les informations ci-dessous distinguent donc le contrat attendu des éléments effectivement vérifiés dans les fichiers CSV.
+## Tables métier
 
-## Tables attendues
+| Table | Colonnes principales | Clés |
+|---|---|---|
+| agencies | id, nom, segment, ville | PK id |
+| clients | id, type, pays | PK id |
+| fournisseurs | id, nom, type, pays | PK id |
+| hotels | id, nom, ville, etoiles, fournisseur_id | PK id, FK fournisseur |
+| exchange_rates | date_taux, devise, taux_tnd | PK composite date_taux/devise |
+| bookings | id, dates, produit, statut, canal, FK agence/client/fournisseur/hôtel, prix, devise | PK id, FKs, checks |
 
-| Table | Colonnes attendues |
-|---|---|
-| `agencies` | `id`, `nom`, `segment`, `ville` |
-| `clients` | `id`, `type`, `pays` |
-| `fournisseurs` | `id`, `nom`, `type`, `pays` |
-| `hotels` | `id`, `nom`, `ville`, `etoiles` ou `étoiles`, `fournisseur_id` |
-| `exchange_rates` | `date_taux`, `devise`, `taux_tnd` |
-| `bookings` | `id`, `date_creation`, `date_service`, `produit`, `statut`, `canal`, `agence_id`, `client_id`, `fournisseur_id`, `prix_net`, `prix_vente`, `devise`, `hotel_id` |
+## Volumes observés dans la base active
 
-Total attendu : 32 colonnes.
+| Table | Lignes |
+|---|---:|
+| agencies | 3 |
+| clients | 250 |
+| fournisseurs | 10 |
+| hotels | 30 |
+| bookings | 1000 |
+| exchange_rates | 1095 |
 
-Les en-têtes des CSV locaux correspondent à ce contrat. Cela ne constitue pas une preuve du schéma PostgreSQL.
+Périodes observées : `date_creation` du 2025-12-01 au 2026-11-29 ; `date_service` du 2025-12-08 au 2027-02-14.
 
-## Vérifications prévues
+## Contraintes
 
-`business:schema` interroge sans écriture :
-
-- `information_schema.tables` pour les tables publiques ;
-- `information_schema.columns` pour types, nullabilité, précision et échelle NUMERIC ;
-- `information_schema.table_constraints` et `key_column_usage` pour PK, FK, UNIQUE et CHECK ;
-- `pg_catalog.pg_indexes` pour les index ;
-- la présence exacte de la clé composite `exchange_rates(date_taux, devise)` ;
-- la relation `hotels.fournisseur_id -> fournisseurs.id` ;
-- la relation attendue entre `bookings` et `exchange_rates` sur `(date_creation, devise)` ;
-- la détection du nom réel de la colonne des étoiles (`etoiles` ou `étoiles`).
-
-## Connexion Laravel
-
-La connexion nommée `business` est configurée dans `backend/laravel/config/database.php` avec les variables :
-
-```text
-BUSINESS_DB_HOST
-BUSINESS_DB_PORT
-BUSINESS_DB_DATABASE
-BUSINESS_DB_USERNAME
-BUSINESS_DB_PASSWORD
-```
-
-Elle pointe par défaut vers `3t_manager_copilot` et ne doit utiliser qu’un rôle PostgreSQL en lecture seule. Les modèles Eloquent de la Mission 03 suivent le contrat de colonnes documenté, mais leur correspondance avec le schéma PostgreSQL réel reste à confirmer dès que l’accès sera disponible. Aucune migration métier n’a été ajoutée.
+Les produits sont limités à `hotel`, `vol`, `transfert`, les canaux à `B2B`, `B2C`, les devises à `EUR`, `USD`, `TND`. Les dates et prix disposent de contrôles CHECK. Le rôle `copilot_readonly` est limité à SELECT et possède une transaction read-only.

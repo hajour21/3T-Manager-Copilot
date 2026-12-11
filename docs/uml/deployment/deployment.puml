@@ -1,0 +1,20 @@
+@startuml
+title Déploiement local Docker Compose
+node "Machine hôte" {
+ node "Navigateur" as browser
+ node "Docker Compose" {
+  artifact "frontend :5173" as frontend
+  artifact "backend :8080" as backend
+  database "application-db" as adb
+  database "business-db" as bdb
+  artifact "ai-service :8100" as ai
+ }
+ artifact "Ollama hôte :11434" as ollama
+}
+browser --> frontend
+frontend --> backend
+backend --> adb
+backend --> bdb
+backend --> ai
+ai --> ollama
+@enduml

@@ -1,0 +1,6 @@
+Table agencies { id int [pk] nom text segment text ville text }
+Table clients { id int [pk] type text pays text }
+Table fournisseurs { id int [pk] nom text type text pays text }
+Table hotels { id int [pk] nom text ville text etoiles int fournisseur_id int [ref: > fournisseurs.id] }
+Table exchange_rates { date_taux date [pk] devise varchar(3) [pk] taux_tnd decimal }
+Table bookings { id int [pk] date_creation date date_service date produit text statut text canal text agence_id int [ref: > agencies.id] client_id int [ref: > clients.id] fournisseur_id int [ref: > fournisseurs.id] prix_net decimal prix_vente decimal devise varchar(3) hotel_id int [ref: > hotels.id] }

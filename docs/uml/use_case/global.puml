@@ -1,0 +1,19 @@
+@startuml
+left to right direction
+actor Utilisateur
+actor ADMIN
+rectangle "3T Manager Copilot" {
+ usecase "Se connecter" as login
+ usecase "Gérer conversation" as conv
+ usecase "Poser question métier" as ask
+ usecase "Consulter analyse" as analyse
+ usecase "Voir tableau/graphique" as viz
+ usecase "Administrer utilisateurs" as admin
+}
+Utilisateur --> login
+Utilisateur --> conv
+Utilisateur --> ask
+ask --> analyse
+analyse --> viz
+ADMIN --> admin
+@enduml

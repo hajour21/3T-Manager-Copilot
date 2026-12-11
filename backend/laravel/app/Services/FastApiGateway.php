@@ -15,7 +15,7 @@ final class FastApiGateway implements AiGatewayContract
     public function answer(Conversation $conversation, string $question, array $context = []): ChatGatewayResponse
     {
         $url = trim((string) config('3t.ai.url'));
-        $token = (string) config('3t.ai.token');
+        $token = trim((string) config('3t.ai.token'));
         if ($url === '' || $token === '') {
             return new ChatGatewayResponse('service_unavailable', warnings: ['Le service IA n’est pas configuré.']);
         }
@@ -25,18 +25,21 @@ final class FastApiGateway implements AiGatewayContract
             'request_id' => $requestId,
             'question' => $question,
             'conversation_id' => $conversation->id,
-            'context' => array_slice($context['recent'] ?? [], -20),
+            // FastAPI limite le contexte à 12 messages. Dépasser cette limite
+            // provoquait un HTTP 422 après quelques échanges dans la même conversation.
+            'context' => array_slice($context['recent'] ?? [], -12),
             'period' => $context['period'] ?? null,
             'preferred_currency' => $context['preferred_currency'] ?? null,
             'visualization' => $context['visualization'] ?? 'auto',
-            'authorized_scope' => $context['authorized_scope'] ?? [],
-            'clarification' => $context['clarification'] ?? null,
+            // Noms alignés sur le schéma Pydantic ChatRequest de FastAPI.
+            'scope' => $context['authorized_scope'] ?? [],
+            'clarification_response' => $context['clarification'] ?? null,
         ];
 
         try {
             $response = $this->client($token, $requestId)->post(rtrim($url, '/').'/internal/v1/chat', $payload);
             if (! $response->successful()) {
-                return new ChatGatewayResponse('service_unavailable', warnings: ['Le service IA a retourné une erreur HTTP.']);
+                return new ChatGatewayResponse('service_unavailable', warnings: [sprintf('Le service IA a retourné HTTP %d.', $response->status())]);
             }
             $json = $response->json();
             if (! is_array($json) || ! is_string($json['status'] ?? null) || ! in_array($json['status'], [
@@ -59,7 +62,10 @@ final class FastApiGateway implements AiGatewayContract
 
     private function client(string $token, string $requestId): PendingRequest
     {
-        return Http::withToken($token)
+        return Http::withHeaders([
+            'Authorization' => 'Bearer ' . $token,
+            'X-3T-Internal-Token' => $token,
+        ])
             ->acceptJson()
             ->asJson()
             ->withHeaders(['X-Request-Id' => $requestId])

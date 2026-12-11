@@ -1,0 +1,24 @@
+@startuml
+title Traitement d'une question métier
+actor Utilisateur
+participant React
+participant Laravel
+participant FastAPI
+participant Ollama
+database PostgreSQL
+Utilisateur -> React: saisir question
+React -> Laravel: POST /api/v1/chat
+Laravel -> FastAPI: POST /internal/v1/chat
+FastAPI -> FastAPI: sanitiser, classifier, valider
+opt intention non déterministe
+ FastAPI -> Ollama: prompt / tool call
+ Ollama --> FastAPI: intention structurée
+end
+FastAPI -> Laravel: outil + paramètres
+Laravel -> PostgreSQL: requête métier read-only
+PostgreSQL --> Laravel: résultat calculé
+Laravel --> FastAPI: résultat structuré
+FastAPI --> Laravel: réponse + trace
+Laravel --> React: message persisté
+React --> Utilisateur: texte/tableau/graphique
+@enduml

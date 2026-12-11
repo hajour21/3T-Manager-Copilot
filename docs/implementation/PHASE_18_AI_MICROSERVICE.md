@@ -26,6 +26,8 @@
 
 Aucun fournisseur LLM n’est configuré. Le service répond donc `service_unavailable` sans inventer de résultat. L’adaptateur Groq/Ollama et l’exécution des outils Laravel constituent l’étape suivante.
 
+Le modèle Ollama retenu pour l’environnement local est `qwen3:4b`. L’adaptateur Ollama est maintenant actif pour les réponses conversationnelles. Les outils métier Laravel ne sont pas encore exécutés par le modèle.
+
 ## Démarrage
 
 ```powershell

@@ -45,13 +45,20 @@ class BookingRepositoryTest extends TestCase
 
         $sql = $query->toSql();
         $this->assertStringNotContainsString('2025-12-01', $sql);
-        $this->assertStringContainsString('order by "date_service" asc, "id" asc', strtolower($sql));
+        $this->assertStringContainsString('order by "bookings"."date_service" asc, "bookings"."id" asc', strtolower($sql));
         $this->assertCount(4, $query->getBindings());
     }
 
-    public function test_destination_is_rejected_until_present_in_verified_schema(): void
+    public function test_hotel_city_uses_the_hotels_table(): void
     {
-        $this->expectException(InvalidArgumentException::class);
-        (new BookingRepository)->filter(['destination' => 'Djerba']);
+        Schema::connection('business')->create('hotels', function (Blueprint $table): void {
+            $table->id();
+            $table->string('ville');
+        });
+
+        $query = (new BookingRepository)->filter(['hotel_city' => 'Dubai']);
+
+        $this->assertStringContainsString('join "hotels"', strtolower($query->toSql()));
+        $this->assertContains('Dubai', $query->getBindings());
     }
 }

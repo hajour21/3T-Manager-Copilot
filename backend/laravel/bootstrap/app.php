@@ -30,6 +30,12 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->append(RequestLogging::class);
         $middleware->append(PayloadLimit::class);
         $middleware->statefulApi();
+        // La connexion initialise précisément la session et le cookie CSRF.
+        // Elle ne doit donc pas être bloquée par un ancien token navigateur.
+        // Les autres routes mutantes restent protégées par Sanctum/CSRF.
+        $middleware->validateCsrfTokens(except: [
+            'api/v1/auth/login',
+        ]);
         $middleware->redirectGuestsTo(fn (Request $request): ?string => $request->is('api/*') ? null : '/');
         $middleware->alias(['role' => EnsureRole::class, 'active' => EnsureActiveUser::class, 'internal.service' => AuthenticateInternalService::class]);
     })

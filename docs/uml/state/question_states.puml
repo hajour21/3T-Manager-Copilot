@@ -1,0 +1,17 @@
+@startuml
+title États d'une question IA
+[*] --> Received
+Received --> ContextResolved
+ContextResolved --> IntentValidated
+IntentValidated --> ClarificationRequired : paramètres manquants
+IntentValidated --> ToolsPlanned : intention exploitable
+ToolsPlanned --> ToolsExecuted
+ToolsExecuted --> ResponseGenerated
+ResponseGenerated --> ResponseValidated
+ResponseValidated --> Completed
+Received --> Error : exception
+ToolsExecuted --> Error : service indisponible
+ClarificationRequired --> [*]
+Completed --> [*]
+Error --> [*]
+@enduml

@@ -26,6 +26,9 @@ final class BookingRepository extends AbstractBusinessRepository
     public function filter(array $filters = []): Builder
     {
         $query = $this->query();
+        $hotelCity = $filters['hotel_city'] ?? $filters['destination'] ?? null;
+        $hotelName = $filters['hotel_name'] ?? null;
+        $clientCountry = $filters['client_country'] ?? null;
         $reference = $filters['date_reference'] ?? DateReference::DATE_SERVICE->value;
 
         if (! in_array($reference, array_column(DateReference::cases(), 'value'), true)) {
@@ -44,10 +47,29 @@ final class BookingRepository extends AbstractBusinessRepository
             ->when(isset($filters['fournisseur_id']), fn (Builder $q) => $q->where('fournisseur_id', $filters['fournisseur_id']))
             ->when(isset($filters['hotel_id']), fn (Builder $q) => $q->where('hotel_id', $filters['hotel_id']))
             ->when(isset($filters['devise']), fn (Builder $q) => $q->where('devise', $filters['devise']))
-            ->orderBy('date_service')->orderBy('id');
+            ->orderBy('bookings.date_service')->orderBy('bookings.id');
 
-        if (array_key_exists('destination', $filters)) {
+        if ($clientCountry !== null) {
+            $query->join('clients', 'clients.id', '=', 'bookings.client_id')
+                ->whereRaw("translate(LOWER(TRIM(clients.pays)), 'àáâäãåèéêëìíîïòóôöõùúûüýÿç', 'aaaaaaeeeeiiiiooooouuuuyyc') = translate(LOWER(TRIM(?)), 'àáâäãåèéêëìíîïòóôöõùúûüýÿç', 'aaaaaaeeeeiiiiooooouuuuyyc')", [$clientCountry]);
+        }
+
+        if (array_key_exists('destination', $filters) && $hotelCity === null) {
             throw new InvalidArgumentException('Le schéma vérifié ne contient pas de colonne destination.');
+        }
+
+        if ($hotelName !== null && $hotelCity === null) {
+            $query->join('hotels', 'hotels.id', '=', 'bookings.hotel_id');
+        }
+
+        if ($hotelCity !== null) {
+            // Destinations are represented by hotels.ville in the verified schema.
+            $query->join('hotels', 'hotels.id', '=', 'bookings.hotel_id')
+                ->whereRaw("translate(LOWER(TRIM(hotels.ville)), 'àáâäãåèéêëìíîïòóôöõùúûüýÿç', 'aaaaaaeeeeiiiiooooouuuuyyc') = translate(LOWER(TRIM(?)), 'àáâäãåèéêëìíîïòóôöõùúûüýÿç', 'aaaaaaeeeeiiiiooooouuuuyyc')", [$hotelCity]);
+        }
+
+        if ($hotelName !== null) {
+            $query->whereRaw('LOWER(TRIM(hotels.nom)) = LOWER(TRIM(?))', [$hotelName]);
         }
 
         return $query;
@@ -61,6 +83,9 @@ final class BookingRepository extends AbstractBusinessRepository
 
         BusinessQueryLimits::groupings([$grouping]);
         $query = $this->filter($filters);
+        // filter() uses a deterministic detail ordering. Aggregated PostgreSQL
+        // queries cannot keep that ORDER BY unless the ordered column is grouped.
+        $query->reorder();
         $column = self::GROUPINGS[$grouping];
 
         if (in_array($grouping, ['day', 'week', 'month', 'quarter', 'year'], true)) {
